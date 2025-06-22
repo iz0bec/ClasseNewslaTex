@@ -3,81 +3,28 @@
   \fontsize{16pt}{18pt}\selectfont\textbf{FEDERAZIONE POTENZA E MATERA}
 \end{center}
 
-% Utilizzo dell'ambiente section_contacts con formato tabellare conciso
+% Utilizzo del nuovo ambiente contacts_table per una tabella unica
 \begin{center}
 	\fontsize{16pt}{18pt}\selectfont\textbf{Le Sezioni Provincia di Potenza}
 \end{center}
-\begin{section_contacts}
-  {}
-  {Potenza, PZ}
-  {Nome Presidente}
-  {email@esempio.it}
-  {www.ancrpotenza.it}
-\end{section_contacts}
-\begin{section_contacts}
-	{Avigliano}
-	{Avigliano, PZ}
-	{Nome Presidente}
-	{email@esempio.it }
-	{www.ancravigloiano.it}
-\end{section_contacts}
-\begin{section_contacts}
-	{Acerenza}
-	{Acerenza, PZ}
-	{ }
-	{}
-	{}
-\end{section_contacts}
-\begin{section_contacts}
-	{Genzano}
-	{Genzano, PZ}
-	{}
-	{}
-	{}
-\end{section_contacts}
-\begin{section_contacts}
-	{Rionero in vulture}
-	{Potenza, PZ}
-	{}
-	{}
-	{}
-\end{section_contacts}
-\begin{section_contacts}
-	{Ruoti}
-	{Potenza, PZ}
-	{}
-	{}
-	{}
-\end{section_contacts}
-\begin{section_contacts}
-	{Tramutola}
-	{Potenza, PZ}
-	{}
-	{}
-	{}
-\end{section_contacts}
-\clearpage
+\begin{contacts_table}
+              % SEZIONE | Presidente        |    Email                           |    Telefono  | Web URL 
+  \contactrow{Potenza}{Nome Presidente}{email@esempio.it}{}{www.ancrpotenza.it}
+  \contactrow{Avigliano}{Nome Presidente}{email@esempio.it}{}{www.ancravigloiano.it}
+  \contactrow{Acerenza}{}{}{}{}
+  \contactrow{Genzano}{}{}{}{}
+  \contactrow{Rionero in Vulture}{}{}{}{www.ancrrionero.it}
+  \contactrow{Ruoti}{}{}{}{}
+  \contactrow{Tramutola}{}{}{}{}
+\end{contacts_table}
+
 \begin{center}
 	\fontsize{16pt}{18pt}\selectfont\textbf{Le Sezioni Provincia di Matera}
 \end{center}
-\begin{section_contacts}
-	{Bernalda}
-	{Potenza, PZ}
-	{}
-	{}
-	{}
-\end{section_contacts}
-\begin{section_contacts}
-	{Matera}
-	{Potenza, PZ}
-	{}
-	{}
-	{}
-\end{section_contacts}
-\begin{section_contacts}
-	{Pisticci}
-	{Potenza, PZ}
-	{}
-	{}
-	{}
-\end{section_contacts}
+
+\begin{contacts_table}
+              % SEZIONE | Presidente        |    Email                           |    Telefono  | Web URL 
+  \contectrow{Bernalda}{}{}{}{}
+  \contactrow{Matera}{}{}{}{}{.}
+  \contactrow{Pisticci}{}{}{}{}{.}
+\end{contacts_table}

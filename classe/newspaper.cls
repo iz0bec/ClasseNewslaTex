@@ -12,7 +12,7 @@
 \RequirePackage{titlesec}       % Per personalizzare i titoli
 \RequirePackage{fancyhdr}       % Per intestazioni e piè di pagina
 \RequirePackage{fontspec}       % Per gestire i font (richiede XeLaTeX o LuaLaTeX)
-\RequirePackage{microtype}      % Per miglioramenti tipografici
+\RequirePackage[protrusion=true,expansion=true,final,factor=1100,stretch=10,shrink=10]{microtype} % Configurazione avanzata per miglioramenti tipografici
 \RequirePackage{ragged2e}       % Per allineamento del testo
 \RequirePackage{enumitem}       % Per liste personalizzate
 \RequirePackage{caption}        % Per didascalie
@@ -20,6 +20,8 @@
 \RequirePackage{setspace}       % Per interlinea
 \RequirePackage{datetime2}      % Per formattazione date
 \RequirePackage{seqsplit}       % Per dividere sequenze di caratteri
+\RequirePackage[htt]{hyphenat} % Permette sillabazione solo per font monospace
+\RequirePackage[italian]{babel} % Per migliorare la sillabazione in italiano
 
 % Impostazione della geometria della pagina
 \geometry{top=1.5cm, bottom=1.5cm, left=1.5cm, right=1.5cm}
@@ -28,13 +30,20 @@
 \setlength{\columnsep}{0.7cm}
 
 % Impostazione dei font (richiede XeLaTeX o LuaLaTeX)
-%\setmainfont{Times New Roman}
-\setmainfont{Times New Roman}[
-  ItalicFont = Times New Roman Italic,
-  BoldFont = Times New Roman Bold,
-  BoldItalicFont = Times New Roman Bold Italic
+% Utilizziamo Linux Libertine che ha un buon supporto per small caps
+\setmainfont{Linux Libertine O}[
+  ItalicFont = Linux Libertine O Italic,
+  BoldFont = Linux Libertine O Bold,
+  BoldItalicFont = Linux Libertine O Bold Italic,
+  SmallCapsFont = Linux Libertine O,
+  SmallCapsFeatures = {Letters=SmallCaps}
 ]
-\setsansfont{Arial}
+\setsansfont{Linux Biolinum O}
+% Impostiamo un font monospace compatibile con più varianti
+\setmonofont{DejaVu Sans Mono}[
+  Scale=0.9,
+  BoldFont = DejaVu Sans Mono Bold
+]
 
 % Impostazione dei colori
 \definecolor{titlecolor}{RGB}{0,0,0}      % Nero per i titoli
@@ -95,7 +104,7 @@
 % Comando per l'editore
 \newcommand{\newspaperpublisher}[1]{%
   \begin{center}
-    \fontsize{12pt}{14pt}\selectfont\textsc{#1}
+    \fontsize{12pt}{14pt}\selectfont\textbf{#1}
   \end{center}
 }
 
@@ -153,9 +162,9 @@
   \begin{center}
     % Logo e data in alto
     \vspace{0.2cm}
-    \fontsize{10pt}{12pt}\selectfont\textsc{#2}
+    \fontsize{10pt}{12pt}\selectfont\textbf{#2}
     \hfill
-    \fontsize{10pt}{12pt}\selectfont\textsc{Edizione Federazione PZ MT}
+    \fontsize{10pt}{12pt}\selectfont\textbf{Edizione Federazione PZ MT}
     \vspace{0.3cm}
     
     % Linea sottile sopra il titolo
@@ -163,7 +172,7 @@
     \vspace{0.2cm}
     
     % Titolo principale del giornale
-    \fontsize{42pt}{44pt}\selectfont\textbf{\textsc{#3}}
+    \fontsize{42pt}{44pt}\selectfont\textbf{#3}
     \vspace{0.2cm}
     
     % Motto del giornale
@@ -216,22 +225,46 @@
 % in modo da poter avere l'intestazione a tutta pagina e gestire manualmente le colonne
 
 % Comando per iniziare una sezione con tabella di contatti
+% Ambiente per singola riga di contatti (deprecato)
 \newenvironment{section_contacts}[5]{%
   % #1: nome sezione
-  % #2: luogo e provincia
-  % #3: presidente
-  % #4: email e telefono (formato: email, telefono)
+  % #2: presidente
+  % #3: email
+  % #4: telefono
   % #5: URL
   \begin{center}
-    \begin{tabular}{|p{0.11\columnwidth}|p{0.11\columnwidth}|p{0.11\columnwidth}|p{0.25\columnwidth}|p{0.32\columnwidth}|}
+    \begin{tabular}{|p{0.18\columnwidth}|p{0.18\columnwidth}|p{0.22\columnwidth}|p{0.12\columnwidth}|p{0.20\columnwidth}|}
       \hline
-      \textbf{\small Sezione} & \textbf{\small Luogo e Provincia} & \textbf{\small Presidente} & \textbf{\small Contatti} & \textbf{\small URL} \\ \hline
-      \small \textbf{#1} & \small #2 & \small #3 & {\small \raggedright #4} & \small \texttt{\seqsplit{#5}} \\ \hline
+      \textbf{\small Sezione} & \textbf{\small Presidente} & \textbf{\small Email} & \textbf{\small Telefono} & \textbf{\small URL} \\ \hline
+      \small \textbf{#1} & \small #2 & {\small \raggedright #3} & \small #4 & \small \texttt{\seqsplit{#5}} \\
     \end{tabular}
   \end{center}
   \vspace{0.05cm}
 }{%
   \vspace{0.05cm}
+}
+
+% Nuovo ambiente per tabella contatti completa
+\newenvironment{contacts_table}{%
+  \begin{center}
+    \begin{tabular}{|p{0.15\columnwidth}|p{0.18\columnwidth}|p{0.28\columnwidth}|p{0.12\columnwidth}|p{0.15\columnwidth}|}
+      \hline
+      \textbf{\small Sezione} & \textbf{\small Presidente} & \textbf{\small Email} & \textbf{\small Telefono} & \textbf{\small URL} \\ \hline
+}{%
+      \hline
+    \end{tabular}
+  \end{center}
+  \vspace{0.05cm}
+}
+
+% Comando per aggiungere una riga alla tabella contatti
+\newcommand{\contactrow}[5]{%
+  % #1: nome sezione
+  % #2: presidente
+  % #3: email
+  % #4: telefono
+  % #5: URL
+  {\small \raggedright \textbf{#1}} & {\footnotesize \raggedright #2} & {\tiny \raggedright #3} & {\footnotesize \raggedright #4} & {\footnotesize \raggedright \texttt{\seqsplit{#5}}} \\ \hline
 }
 
 \endinput

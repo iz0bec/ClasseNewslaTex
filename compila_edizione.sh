@@ -30,8 +30,8 @@ mostra_aiuto() {
 # Funzione per creare una nuova edizione dal template
 crea_nuova_edizione() {
     local edizione=$1
-    local dir_edizioni="/Users/sbart64/sviluppo/Classe News laTex/edizioni"
-    local dir_template="/Users/sbart64/sviluppo/Classe News laTex/edizioni/template"
+    local dir_edizioni="/Users/sbart64/sviluppo/ClasseNewslaTex/edizioni"
+    local dir_template="/Users/sbart64/sviluppo/ClasseNewslaTex/edizioni/template"
     
     # Verifica se il file esiste già
     if [ -f "$dir_edizioni/$edizione.tex" ]; then
@@ -55,8 +55,8 @@ crea_nuova_edizione() {
 # Funzione per compilare un'edizione
 compila() {
     local edizione=$1
-    local dir_edizioni="/Users/sbart64/sviluppo/Classe News laTex/edizioni"
-    local dir_output="/Users/sbart64/sviluppo/Classe News laTex/output-edizioni"
+    local dir_edizioni="/Users/sbart64/sviluppo/ClasseNewslaTex/edizioni"
+    local dir_output="/Users/sbart64/sviluppo/ClasseNewslaTex/output-edizioni"
     
     echo "Compilazione di $edizione.tex..."
     cd "$dir_edizioni" || { echo "Errore: impossibile accedere alla directory delle edizioni"; exit 1; }
@@ -78,7 +78,7 @@ compila() {
 # Funzione per pulire i file ausiliari
 pulisci() {
     local edizione=$1
-    local dir_output="/Users/sbart64/sviluppo/Classe News laTex/output-edizioni"
+    local dir_output="/Users/sbart64/sviluppo/ClasseNewslaTex/output-edizioni"
     
     echo "Pulizia dei file ausiliari per $edizione..."
     cd "$dir_output" || { echo "Errore: impossibile accedere alla directory di output"; exit 1; }
