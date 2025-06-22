@@ -1,0 +1,40 @@
+\documentclass{newspaper}
+
+% Pacchetti aggiuntivi
+\usepackage{lipsum}    % Per generare testo fittizio
+\usepackage{booktabs}  % Per tabelle di qualità tipografica
+
+\begin{document}
+
+% Intestazione del giornale
+\begin{newspaper_header}{NUMERO}{GIORNO, GG MESE AAAA}{Il Giornale Italiano}
+\end{newspaper_header}
+
+% Editoriale (a tutta pagina)
+\input{../sezioni/editoriale}
+
+% Riprende il layout a colonne
+\begin{multicols}{2}
+
+% Sezione cultura
+\begin{center}
+  \fontsize{12pt}{14pt}\selectfont\textbf{ARTE E CULTURA}
+\end{center}
+\vspace{0.2cm}
+
+% Articolo cultura
+\input{../sezioni/articolo1}
+
+% Articolo tecnologia
+\input{../sezioni/articolo2}
+
+% Termina il layout a colonne
+\end{multicols}
+
+% Inizia una nuova pagina per i contatti
+\clearpage
+
+% Sezione contatti
+\input{../sezioni/contatti}
+
+\end{document}
