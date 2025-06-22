@@ -28,7 +28,12 @@
 \setlength{\columnsep}{0.7cm}
 
 % Impostazione dei font (richiede XeLaTeX o LuaLaTeX)
-\setmainfont{Times New Roman}
+%\setmainfont{Times New Roman}
+\setmainfont{Times New Roman}[
+  ItalicFont = Times New Roman Italic,
+  BoldFont = Times New Roman Bold,
+  BoldItalicFont = Times New Roman Bold Italic
+]
 \setsansfont{Arial}
 
 % Impostazione dei colori
@@ -150,7 +155,7 @@
     \vspace{0.2cm}
     \fontsize{10pt}{12pt}\selectfont\textsc{#2}
     \hfill
-    \fontsize{10pt}{12pt}\selectfont\textsc{Edizione Nazionale}
+    \fontsize{10pt}{12pt}\selectfont\textsc{Edizione Federazione PZ MT}
     \vspace{0.3cm}
     
     % Linea sottile sopra il titolo
@@ -162,7 +167,7 @@
     \vspace{0.2cm}
     
     % Motto del giornale
-    \fontsize{10pt}{12pt}\selectfont\textit{"Informazione di qualità per tutti"}
+    \fontsize{10pt}{12pt}\selectfont\textit{" Eretta in Ente Morale con R.D. 24 giugno 1923, n. 1371"}
     \vspace{0.2cm}
     
     % Linea sottile sotto il titolo
@@ -172,7 +177,7 @@
     % Informazioni aggiuntive
     \fontsize{9pt}{11pt}\selectfont\textbf{Anno I, Numero #1}
     \hfill
-    \fontsize{9pt}{11pt}\selectfont\textbf{www.ilgiornaleitaliano.it}
+    \fontsize{9pt}{11pt}\selectfont\textbf{www.combattentiereduci.it}
     
     % Linea finale
     \vspace{0.2cm}
