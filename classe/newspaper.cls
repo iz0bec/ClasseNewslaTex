@@ -14,8 +14,9 @@
 \RequirePackage{fontspec}       % Per gestire i font (richiede XeLaTeX o LuaLaTeX)
 \RequirePackage[protrusion=true,expansion=true,final]{microtype} % Configurazione avanzata per miglioramenti tipografici
 
-% Disabilita la protrusion per il font Linux Libertine O con codifica TU
-\DeclareMicrotypeSet{libertine}{encoding=TU, family=LinuxLibertineO}
+% Disabilita la protrusion per il font Times New Roman con codifica TU
+\DeclareMicrotypeSet{times}{encoding=TU, family=TimesNewRoman}
+\DisableMicrotypeSet{times}
 \microtypesetup{protrusion=false, expansion=false, tracking=false, kerning=false, spacing=false, factor=0}
 \RequirePackage{ragged2e}       % Per allineamento del testo
 \RequirePackage{enumitem}       % Per liste personalizzate
@@ -34,14 +35,14 @@
 \setlength{\columnsep}{0.7cm}
 
 % Impostazione dei font (richiede XeLaTeX o LuaLaTeX)
-% Utilizziamo Linux Libertine che ha un buon supporto per small caps
-\setmainfont{Linux Libertine O}[
+% Utilizziamo font generici disponibili sulla maggior parte dei sistemi
+\setmainfont{Times New Roman}[
   ItalicFont = * Italic,
   BoldFont = * Bold,
   BoldItalicFont = * Bold Italic,
   SmallCapsFeatures = {Letters=SmallCaps}
 ]
-\setsansfont{Linux Biolinum O}
+\setsansfont{Arial}
 
 \setmonofont{DejaVu Sans Mono}[
   BoldFont = * Bold,
@@ -249,26 +250,28 @@
 }
 
 % Nuovo ambiente per tabella contatti completa
-\newenvironment{contacts_table}{%
-  \begin{center}
-    \begin{tabular}{|p{0.15\columnwidth}|p{0.18\columnwidth}|p{0.28\columnwidth}|p{0.12\columnwidth}|p{0.15\columnwidth}|}
-      \hline
-      \textbf{\small Sezione} & \textbf{\small Presidente} & \textbf{\small Email} & \textbf{\small Telefono} & \textbf{\small URL} \\ \hline
-}{%
-      \hline
-    \end{tabular}
-  \end{center}
-  \vspace{0.05cm}
+\newenvironment{contacts_table}{% 
+  \renewcommand{\arraystretch}{1.3} 
+  \begin{center} 
+    \scriptsize % testo più piccolo per stare nelle celle 
+    \begin{tabular}{ 
+      |>{\RaggedRight\arraybackslash}p{0.20\columnwidth} 
+      |>{\RaggedRight\arraybackslash}p{0.20\columnwidth} 
+      |>{\RaggedRight\arraybackslash}p{0.28\columnwidth} 
+      |>{\RaggedRight\arraybackslash}p{0.12\columnwidth} 
+      |>{\RaggedRight\arraybackslash}p{0.18\columnwidth}| 
+    } 
+      \hline 
+      \textbf{Sezione} & \textbf{Presidente} & \textbf{Email} & \textbf{Telefono} & \textbf{URL} \\ \hline 
+}{% 
+      \hline 
+    \end{tabular} 
+  \end{center} 
 }
 
 % Comando per aggiungere una riga alla tabella contatti
-\newcommand{\contactrow}[5]{%
-  % #1: nome sezione
-  % #2: presidente
-  % #3: email
-  % #4: telefono
-  % #5: URL
-  {\small \raggedright \textbf{#1}} & {\footnotesize \raggedright #2} & {\tiny \raggedright #3} & {\footnotesize \raggedright #4} & {\footnotesize \raggedright \texttt{\seqsplit{#5}}} \\ \hline
+\newcommand{\contactrow}[5]{% 
+  #1 & #2 & \seqsplit{#3} & #4 & \seqsplit{#5} \\ \hline 
 }
 
 % Comando per i sottotitoli all'interno degli articoli
