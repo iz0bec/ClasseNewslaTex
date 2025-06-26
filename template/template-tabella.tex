@@ -1,0 +1,48 @@
+% Template per inserire una tabella
+\begin{table}[htbp]
+  \centering
+  \caption{Titolo della tabella}
+  \begin{tabular}{|l|c|r|} % l=allineamento a sinistra, c=centrato, r=allineamento a destra
+    \hline
+    \textbf{Intestazione 1} & \textbf{Intestazione 2} & \textbf{Intestazione 3} \\ \hline
+    Riga 1, Col 1 & Riga 1, Col 2 & Riga 1, Col 3 \\ \hline
+    Riga 2, Col 1 & Riga 2, Col 2 & Riga 2, Col 3 \\ \hline
+    Riga 3, Col 1 & Riga 3, Col 2 & Riga 3, Col 3 \\ \hline
+  \end{tabular}
+  % Opzionale: aggiungere un'etichetta per riferimenti incrociati
+  % \label{tab:nome-riferimento}
+\end{table}
+
+% Variante: tabella con booktabs (aspetto più professionale)
+% Richiede il pacchetto booktabs
+% \begin{table}[htbp]
+%   \centering
+%   \caption{Tabella con stile booktabs}
+%   \begin{tabular}{lcr} % Nota: senza | per le linee verticali
+%     \toprule
+%     \textbf{Intestazione 1} & \textbf{Intestazione 2} & \textbf{Intestazione 3} \\ 
+%     \midrule
+%     Riga 1, Col 1 & Riga 1, Col 2 & Riga 1, Col 3 \\ 
+%     Riga 2, Col 1 & Riga 2, Col 2 & Riga 2, Col 3 \\ 
+%     Riga 3, Col 1 & Riga 3, Col 2 & Riga 3, Col 3 \\ 
+%     \bottomrule
+%   \end{tabular}
+% \end{table}
+
+% Variante: tabella con note a piè di pagina
+% \begin{table}[htbp]
+%   \centering
+%   \caption{Tabella con note}
+%   \begin{tabular}{lcc}
+%     \toprule
+%     \textbf{Categoria} & \textbf{Valore 1} & \textbf{Valore 2} \\ 
+%     \midrule
+%     Categoria A & 10\footnotemark[1] & 20 \\ 
+%     Categoria B & 15 & 25\footnotemark[2] \\ 
+%     \bottomrule
+%   \end{tabular}
+%   \begin{tablenotes}
+%     \footnotetext[1]{Nota esplicativa per il valore 10.}
+%     \footnotetext[2]{Nota esplicativa per il valore 25.}
+%   \end{tablenotes}
+% \end{table}

@@ -1,0 +1,59 @@
+% Template per un'edizione completa del giornale
+\documentclass{newspaper}
+
+% Pacchetti utili
+\usepackage{lipsum}  % Per generare testo fittizio (rimuovere in produzione)
+\usepackage{booktabs}  % Per tabelle più eleganti
+\usepackage{graphicx}  % Per la gestione delle immagini
+\usepackage{multicol}  % Per il layout a colonne
+
+% Informazioni del giornale
+\date{Mese AAAA}  % Data di pubblicazione (es. Giugno 2025)
+\edition{Numero X}  % Numero dell'edizione
+
+\begin{document}
+
+% Intestazione del giornale
+\begin{newspaper_header}
+  {A.N.C.R. - Notiziario - Federazione Potenza Matera}  % Titolo del giornale
+  {Eretta in Ente Morale con R.D. 24 giugno 1923, n. 1371}  % Sottotitolo o slogan
+  {\today}  % Data (può essere sostituita con una data specifica)
+\end{newspaper_header}
+
+% Inizio del contenuto a colonne
+\begin{multicols}{3}
+
+  % Editoriale (prima pagina, colonna di sinistra)
+  \input{../template/template-editoriale}
+  
+  % Articolo principale (prima pagina, colonne centrali)
+  \input{../template/template-articolo}
+  
+  % Post breve (notizia breve)
+  \input{../template/template-post}
+  
+  % Altro articolo
+  \input{../template/template-articolo}
+  
+  % Intervista
+  \input{../template/template-intervista}
+  
+  % Esempio di come inserire un'immagine standalone
+  \input{../template/template-immagine}
+  
+  % Esempio di come inserire una tabella
+  \input{../template/template-tabella}
+  
+  % Altri articoli possono essere aggiunti qui
+  % \input{../sezioni/articolo3}
+  % \input{../sezioni/articolo4}
+  
+\end{multicols}
+
+% Nuova pagina per i contatti
+\clearpage
+
+% Sezione contatti
+\input{../template/template-contatti}
+
+\end{document}

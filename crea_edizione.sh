@@ -22,6 +22,8 @@ mostra_aiuto() {
     echo "    -p: solo pulizia (non compila)"
     echo "    -n: crea una nuova edizione dal template"
     echo "    -d: specifica una directory home personalizzata (es. -d /percorso/personalizzato)"
+    echo "    -e: apre l'edizione con l'editor (default: texstudio)"
+    echo "    -E: specifica un editor diverso da quello predefinito (es. -E vscode)"
     echo "    -h: mostra questo messaggio di aiuto"
     echo ""
     echo "Esempi:"
@@ -30,6 +32,8 @@ mostra_aiuto() {
     echo "  $0 aprile-2023 -p    # Solo pulizia"
     echo "  $0 maggio-2023 -n    # Crea una nuova edizione dal template"
     echo "  $0 giugno-2023 -d /percorso/personalizzato -n    # Crea una nuova edizione in una directory personalizzata"
+    echo "  $0 luglio-2023 -e    # Apre l'edizione con l'editor predefinito (texstudio)"
+    echo "  $0 agosto-2023 -e -E vscode    # Apre l'edizione con Visual Studio Code"
     exit 0
 }
 
@@ -38,7 +42,7 @@ crea_nuova_edizione() {
     local edizione=$1
     local dir_base="$HOME_DIR"
     local dir_edizioni="$dir_base/edizioni"
-    local dir_template="$dir_base/edizioni/template"
+    local dir_template="$dir_base/template"
     local dir_nuova_edizione="$dir_edizioni/$edizione"
     
     # Verifica se la directory dell'edizione esiste già
@@ -151,6 +155,8 @@ shift
 do_compile=true
 do_clean=true
 do_create=false
+do_edit=false
+editor="texstudio"
 
 # Analizza le opzioni
 while [ $# -gt 0 ]; do
@@ -158,6 +164,16 @@ while [ $# -gt 0 ]; do
         -c) do_clean=false ;;
         -p) do_compile=false ;;
         -n) do_create=true; do_compile=false; do_clean=false ;;
+        -e) do_edit=true; do_compile=false; do_clean=false ;;
+        -E) 
+            shift
+            if [ $# -eq 0 ]; then
+                echo "Errore: l'opzione -E richiede un argomento."
+                exit 1
+            fi
+            editor="$1"
+            echo "Editor impostato a: $editor"
+            ;;
         -d) 
             shift
             if [ $# -eq 0 ]; then
@@ -177,9 +193,56 @@ while [ $# -gt 0 ]; do
     shift
 done
 
+# Funzione per aprire l'edizione con l'editor
+apri_editor() {
+    local edizione=$1
+    local dir_base="$HOME_DIR"
+    local dir_edizioni="$dir_base/edizioni"
+    local dir_edizione="$dir_edizioni/$edizione"
+    
+    # Verifica se la directory dell'edizione esiste
+    if [ ! -d "$dir_edizione" ]; then
+        echo "La directory dell'edizione $edizione non esiste."
+        read -p "Vuoi creare una nuova edizione? (s/n): " risposta
+        if [[ "$risposta" =~ ^[Ss]$ ]]; then
+            crea_nuova_edizione "$edizione"
+            # Dopo aver creato l'edizione, continua con l'apertura dell'editor
+        else
+            echo "Operazione annullata."
+            exit 1
+        fi
+    fi
+    
+    # Verifica se il file principale dell'edizione esiste
+    if [ ! -f "$dir_edizione/$edizione.tex" ]; then
+        echo "Errore: il file principale $edizione.tex non esiste nella directory $dir_edizione."
+        exit 1
+    fi
+    
+    echo "Cambio directory a $dir_edizione e apertura di $edizione.tex con $editor..."
+    cd "$dir_edizione" || { echo "Errore: impossibile accedere alla directory dell'edizione"; exit 1; }
+    
+    # Verifica se l'editor è disponibile
+    if ! command -v "$editor" &> /dev/null; then
+        echo "Attenzione: l'editor $editor non è disponibile nel sistema."
+        echo "Apertura del file con l'editor predefinito..."
+        open "$edizione.tex"
+    else
+        # Apre il file con l'editor specificato
+        "$editor" "$edizione.tex" &
+    fi
+    
+    echo "Editor avviato. Directory corrente: $(pwd)"
+}
+
 # Esegue le operazioni richieste
 if [ "$do_create" = true ]; then
     crea_nuova_edizione "$edizione"
+    exit 0
+fi
+
+if [ "$do_edit" = true ]; then
+    apri_editor "$edizione"
     exit 0
 fi
 
