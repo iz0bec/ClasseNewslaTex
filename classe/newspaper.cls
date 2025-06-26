@@ -27,6 +27,7 @@
 \RequirePackage{seqsplit}       % Per dividere sequenze di caratteri
 \RequirePackage[htt]{hyphenat} % Permette sillabazione solo per font monospace
 \RequirePackage[italian]{babel} % Per migliorare la sillabazione in italiano
+\RequirePackage{tabularx}       % Per tabelle che occupano l'intera larghezza disponibile
 
 % Impostazione della geometria della pagina
 \geometry{top=1.5cm, bottom=1.5cm, left=1.5cm, right=1.5cm}
@@ -254,13 +255,7 @@
   \renewcommand{\arraystretch}{1.3} 
   \begin{center} 
     \scriptsize % testo più piccolo per stare nelle celle 
-    \begin{tabular}{ 
-      |>{\RaggedRight\arraybackslash}p{0.20\columnwidth} 
-      |>{\RaggedRight\arraybackslash}p{0.20\columnwidth} 
-      |>{\RaggedRight\arraybackslash}p{0.28\columnwidth} 
-      |>{\RaggedRight\arraybackslash}p{0.12\columnwidth} 
-      |>{\RaggedRight\arraybackslash}p{0.18\columnwidth}| 
-    } 
+    \begin{tabular}{|>{\RaggedRight\arraybackslash}p{0.15\textwidth}|>{\RaggedRight\arraybackslash}p{0.15\textwidth}|>{\RaggedRight\arraybackslash}p{0.25\textwidth}|>{\RaggedRight\arraybackslash}p{0.12\textwidth}|>{\RaggedRight\arraybackslash}p{0.25\textwidth}|} 
       \hline 
       \textbf{Sezione} & \textbf{Presidente} & \textbf{Email} & \textbf{Telefono} & \textbf{URL} \\ \hline 
 }{% 
