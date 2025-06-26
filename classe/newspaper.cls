@@ -176,7 +176,7 @@
     \vspace{0.2cm}
     
     % Motto del giornale
-    \fontsize{10pt}{12pt}\selectfont\textit{" Eretta in Ente Morale con R.D. 24 giugno 1923, n. 1371"}
+    \fontsize{10pt}{12pt}\selectfont\textit{"Eretta in Ente Morale con R.D. 24 giugno 1923, n. 1371"}
     \vspace{0.2cm}
     
     % Linea sottile sotto il titolo
