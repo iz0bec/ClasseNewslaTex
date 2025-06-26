@@ -100,3 +100,41 @@ La classe può essere personalizzata modificando i parametri nel file `newspaper
 ## Esempio
 
 Vedi il file `esempio_giornale.tex` per un esempio completo di utilizzo della classe.
+
+## Compatibilità con TeXstudio
+
+La classe `newspaper.cls` è compatibile con TeXstudio, ma richiede alcune configurazioni specifiche per funzionare correttamente:
+
+### Configurazione di TeXstudio
+
+1. **Impostare XeLaTeX come compilatore predefinito**:
+   - Vai su "Opzioni" > "Configura TeXstudio" (su macOS: "TeXstudio" > "Preferenze")
+   - Nella sezione "Compilazione" > "Compilatore predefinito", seleziona "XeLaTeX"
+   - Assicurati che anche la catena di compilazione (Build & View) sia impostata su "txs:///xelatex" o "txs:///compile"
+
+2. **Verifica dell'installazione dei font**:
+   - I font Linux Libertine e Linux Biolinum dovrebbero essere inclusi nella distribuzione TeX Live
+   - Su macOS, puoi verificare se i font sono installati usando l'app "Font Book"
+
+### Possibili problemi e soluzioni
+
+1. **Errore "font-not-found"**:
+   ```
+   fontspec error: "font-not-found"
+   The font "Linux Libertine O" cannot be found.
+   ```
+   
+   **Soluzione**: Utilizza il pacchetto libertine che gestisce automaticamente i font:
+   ```latex
+   \usepackage{libertine}
+   ```
+   
+   Oppure installa i font manualmente nel sistema.
+
+2. **Errore "fontspec requires XeTeX or LuaTeX"**:
+   
+   **Soluzione**: Assicurati che TeXstudio stia utilizzando XeLaTeX o LuaLaTeX come compilatore predefinito, non pdfLaTeX.
+
+3. **Problemi con i caratteri speciali**:
+   
+   **Soluzione**: Assicurati che il documento sia salvato con codifica UTF-8.
