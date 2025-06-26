@@ -16,7 +16,7 @@
 
 % Disabilita la protrusion per il font Times New Roman con codifica TU
 \DeclareMicrotypeSet{times}{encoding=TU, family=TimesNewRoman}
-\DisableMicrotypeSet{times}
+% \DisableMicrotypeSet{times} % Comando non supportato nella versione attuale di microtype
 \microtypesetup{protrusion=false, expansion=false, tracking=false, kerning=false, spacing=false, factor=0}
 \RequirePackage{ragged2e}       % Per allineamento del testo
 \RequirePackage{enumitem}       % Per liste personalizzate
