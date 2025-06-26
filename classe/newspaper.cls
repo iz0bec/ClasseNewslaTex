@@ -267,4 +267,11 @@
   {\small \raggedright \textbf{#1}} & {\footnotesize \raggedright #2} & {\tiny \raggedright #3} & {\footnotesize \raggedright #4} & {\footnotesize \raggedright \texttt{\seqsplit{#5}}} \\ \hline
 }
 
+% Comando per i sottotitoli all'interno degli articoli
+\newcommand{\subheading}[1]{%
+  \vspace{0.3cm}
+  {\fontsize{14pt}{16pt}\selectfont\textbf{\color{accentcolor}#1}}
+  \vspace{0.2cm}
+}
+
 \endinput
