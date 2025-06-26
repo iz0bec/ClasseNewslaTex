@@ -12,7 +12,11 @@
 \RequirePackage{titlesec}       % Per personalizzare i titoli
 \RequirePackage{fancyhdr}       % Per intestazioni e piè di pagina
 \RequirePackage{fontspec}       % Per gestire i font (richiede XeLaTeX o LuaLaTeX)
-\RequirePackage[protrusion=true,expansion=true,final,factor=1100,stretch=10,shrink=10]{microtype} % Configurazione avanzata per miglioramenti tipografici
+\RequirePackage[protrusion=true,expansion=true,final]{microtype} % Configurazione avanzata per miglioramenti tipografici
+
+% Disabilita la protrusion per il font Linux Libertine O con codifica TU
+\DeclareMicrotypeSet{libertine}{encoding=TU, family=LinuxLibertineO}
+\microtypesetup{protrusion=false, expansion=false, tracking=false, kerning=false, spacing=false, factor=0}
 \RequirePackage{ragged2e}       % Per allineamento del testo
 \RequirePackage{enumitem}       % Per liste personalizzate
 \RequirePackage{caption}        % Per didascalie
@@ -32,17 +36,17 @@
 % Impostazione dei font (richiede XeLaTeX o LuaLaTeX)
 % Utilizziamo Linux Libertine che ha un buon supporto per small caps
 \setmainfont{Linux Libertine O}[
-  ItalicFont = Linux Libertine O Italic,
-  BoldFont = Linux Libertine O Bold,
-  BoldItalicFont = Linux Libertine O Bold Italic,
-  SmallCapsFont = Linux Libertine O,
+  ItalicFont = * Italic,
+  BoldFont = * Bold,
+  BoldItalicFont = * Bold Italic,
   SmallCapsFeatures = {Letters=SmallCaps}
 ]
 \setsansfont{Linux Biolinum O}
-% Impostiamo un font monospace compatibile con più varianti
+
 \setmonofont{DejaVu Sans Mono}[
-  Scale=0.9,
-  BoldFont = DejaVu Sans Mono Bold
+  BoldFont = * Bold,
+  ItalicFont = * Oblique,
+  BoldItalicFont = * Bold Oblique
 ]
 
 % Impostazione dei colori

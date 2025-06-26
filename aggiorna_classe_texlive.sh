@@ -53,12 +53,16 @@ if [[ ! -f "$CLASSE_ORIGINE" ]]; then
 fi
 
 # Directory texmf personale dell'utente
-TEXMF_DIR="$HOME/texmf/tex/latex/newspaper"
+if [[ "$SISTEMA" == "macos" ]]; then
+    TEXMF_DIR="$HOME/Library/texmf/tex/latex/newspaper"
+else
+    TEXMF_DIR="$HOME/texmf/tex/latex/newspaper"
+fi
 
 # Verifica se la directory texmf esiste
 if [[ ! -d "$TEXMF_DIR" ]]; then
     avviso "La directory $TEXMF_DIR non esiste. La classe non sembra essere installata."
-    read -p "Vuoi installare la classe? (s/n): " rispostan
+    read -p "Vuoi installare la classe? (s/n): " risposta
     if [[ "$risposta" =~ ^[Ss]$ ]]; then
         info "Creazione della directory $TEXMF_DIR..."
         mkdir -p "$TEXMF_DIR" || errore "Impossibile creare la directory $TEXMF_DIR"
@@ -91,10 +95,16 @@ cp "$CLASSE_ORIGINE" "$TEXMF_DIR/" || errore "Impossibile copiare il file newspa
 
 # Aggiorna il database di TeX
 info "Aggiornamento del database di TeX..."
+if [[ "$SISTEMA" == "macos" ]]; then
+    TEXMF_PATH="$HOME/Library/texmf"
+else
+    TEXMF_PATH="$HOME/texmf"
+fi
+
 if command -v texhash &> /dev/null; then
-    texhash "$HOME/texmf" || avviso "Impossibile eseguire texhash. Prova a eseguirlo manualmente."
+    texhash "$TEXMF_PATH" || avviso "Impossibile eseguire texhash. Prova a eseguirlo manualmente."
 elif command -v mktexlsr &> /dev/null; then
-    mktexlsr "$HOME/texmf" || avviso "Impossibile eseguire mktexlsr. Prova a eseguirlo manualmente."
+    mktexlsr "$TEXMF_PATH" || avviso "Impossibile eseguire mktexlsr. Prova a eseguirlo manualmente."
 else
     avviso "Comandi texhash e mktexlsr non trovati. Prova ad aggiornare il database manualmente."
 fi
