@@ -86,8 +86,15 @@ compila() {
     
     # Verifica se la directory dell'edizione esiste
     if [ ! -d "$dir_edizione" ]; then
-        echo "Errore: la directory dell'edizione $edizione non esiste."
-        exit 1
+        echo "La directory dell'edizione $edizione non esiste."
+        read -p "Vuoi creare una nuova edizione? (s/n): " risposta
+        if [[ "$risposta" =~ ^[Ss]$ ]]; then
+            crea_nuova_edizione "$edizione"
+            # Dopo aver creato l'edizione, continua con la compilazione
+        else
+            echo "Operazione annullata."
+            exit 1
+        fi
     fi
     
     # Verifica se il file principale dell'edizione esiste
