@@ -138,3 +138,6 @@ La classe `newspaper.cls` è compatibile con TeXstudio, ma richiede alcune confi
 3. **Problemi con i caratteri speciali**:
    
    **Soluzione**: Assicurati che il documento sia salvato con codifica UTF-8.
+## Licenza
+
+Distribuito con licenza [GNU Affero General Public License v3.0](LICENSE) (AGPL-3.0).
