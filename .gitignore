@@ -3,3 +3,7 @@ edizioni/
 output-edizioni/
 edizioni/sezioni/
 edizioni/sezioni/articolo2.tex
+*.aux
+*.log
+/Users/
+/tmp/

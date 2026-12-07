@@ -10,8 +10,8 @@
 #     -d: specifica una directory home personalizzata per le edizioni
 #     -h: mostra questo messaggio di aiuto
 
-# Directory base del progetto - può essere modificata dall'utente
-HOME_DIR="/Users/sbart64/sviluppo/ClasseNewslaTex"
+# Directory base del progetto: quella che contiene questo script (modificabile con -d)
+HOME_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # Funzione per mostrare l'aiuto
 mostra_aiuto() {

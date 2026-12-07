@@ -32,7 +32,7 @@ mkdir -p ~/texmf/tex/latex/newspaper
 2. Copia il file `newspaper.cls` nella cartella appena creata:
 
 ```bash
-cp /Users/sbart64/sviluppo/ClasseNewslaTex/classe/newspaper.cls ~/texmf/tex/latex/newspaper/
+cp /percorso/di/ClasseNewslaTex/classe/newspaper.cls ~/texmf/tex/latex/newspaper/
 ```
 
 3. Aggiorna il database di TeX:
@@ -69,7 +69,7 @@ texhash ~/texmf
    
    - **macOS**:
    ```bash
-   cp /Users/sbart64/sviluppo/ClasseNewslaTex/classe/newspaper.cls "~/Library/Application Support/MiKTeX/texmfs/install/tex/latex/newspaper/"
+   cp /percorso/di/ClasseNewslaTex/classe/newspaper.cls "~/Library/Application Support/MiKTeX/texmfs/install/tex/latex/newspaper/"
    ```
    
    - **Linux**:
@@ -94,7 +94,7 @@ Se preferisci mantenere la classe solo all'interno del progetto, puoi copiare il
 1. Per ogni nuova edizione, copia il file `newspaper.cls` nella cartella dell'edizione:
 
 ```bash
-cp /Users/sbart64/sviluppo/ClasseNewslaTex/classe/newspaper.cls /Users/sbart64/sviluppo/ClasseNewslaTex/edizioni/
+cp /percorso/di/ClasseNewslaTex/classe/newspaper.cls /percorso/di/ClasseNewslaTex/edizioni/
 ```
 
 Questo metodo è più semplice ma meno elegante, poiché dovrai avere una copia del file `newspaper.cls` in ogni cartella che contiene documenti che lo utilizzano.
@@ -114,7 +114,7 @@ Questo metodo funziona bene se la classe si trova in una cartella superiore risp
 Puoi impostare la variabile d'ambiente `TEXINPUTS` per includere la cartella che contiene `newspaper.cls`. Questo metodo funziona sia con TeX Live che con MiKTeX, ma è più comunemente utilizzato con TeX Live.
 
 ```bash
-export TEXINPUTS=/Users/sbart64/sviluppo/ClasseNewslaTex/classe//:$TEXINPUTS
+export TEXINPUTS=/percorso/di/ClasseNewslaTex/classe//:$TEXINPUTS
 ```
 
 Per rendere questa impostazione permanente, aggiungi la riga sopra al tuo file `.bashrc`, `.zshrc` o altro file di configurazione della shell.

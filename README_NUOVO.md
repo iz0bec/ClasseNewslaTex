@@ -70,7 +70,7 @@ Oppure copiare il file `newspaper.cls` nella stessa cartella del file dell'edizi
 È possibile impostare la variabile d'ambiente TEXINPUTS per includere la cartella del progetto:
 
 ```bash
-export TEXINPUTS=/Users/sbart64/sviluppo/Classe\ News\ laTex//:$TEXINPUTS
+export TEXINPUTS=/percorso/di/ClasseNewslaTex/classe//:$TEXINPUTS
 ```
 
 Aggiungere questa riga al file `.bashrc` o `.zshrc` per renderla permanente.
